@@ -6,6 +6,8 @@ Paste a public GitHub repo URL + a developer's resume or bio → get a Trust Sco
 
 🔗 **Live:** [proofchain-ai.vercel.app](https://proofchain-ai.vercel.app)
 
+![The start page](docs/home.png)
+
 ---
 
 ## What it does
@@ -34,6 +36,22 @@ Analysis runs in under 10 seconds via Groq's inference API.
 
 ---
 
+## The story
+
+**Why I built it.** I wanted to see if one public repository and a short bio could give a quick, readable picture of a developer. I built it in one day in April 2026.
+
+**What I learned**
+
+- Shipping an app that uses a language model, with the key kept on the server
+- A confident number isn't the same as a correct one. Nothing here checks the score against reality
+
+**With more time**
+
+- Show the evidence for each point and drop the single score
+- Compare the results with what experienced reviewers say about the same repositories
+
+**Where it stands.** Finished as a one-day build. Treat the score as a demo, not as a judgement of anyone.
+
 ## Tech Stack
 
 | Layer | Tech |
@@ -42,7 +60,7 @@ Analysis runs in under 10 seconds via Groq's inference API.
 | AI / LLM | Groq API + Llama 3.3 70B |
 | Deployment | Vercel |
 
-No backend server. The Groq API call is made directly from the frontend with a structured prompt — the response is parsed and rendered client-side.
+The page calls a small server function, `/api/analyze`, which holds the Groq key and sends the prompt.
 
 ---
 
@@ -61,15 +79,10 @@ No backend server. The Groq API call is made directly from the frontend with a s
 ```bash
 git clone https://github.com/Aarti-panchal01/proofchain-ai
 cd proofchain-ai/proofchain
+npm install
+cp .env.example .env      # add a free key from console.groq.com
+npm start                 # http://localhost:3000
 ```
-
-Open `index.html` in your browser — or use Live Server in VS Code.
-
-To use your own Groq API key:
-1. Get a free key at [console.groq.com](https://console.groq.com)
-2. Replace the key in the API call inside `script.js`
-
-> Note: For production, move the API key to a server-side function or environment variable. Do not commit your key.
 
 ---
 

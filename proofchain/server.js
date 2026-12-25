@@ -8,6 +8,8 @@ const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 app.use(express.json());
 app.use(express.static('public'));
+// On Vercel, files in public/ are served outside this app, so send the home page there.
+app.get('/', (req, res) => res.redirect('/index.html'));
 
 const PORT = process.env.PORT || 3000;
 
